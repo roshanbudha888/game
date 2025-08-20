@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Chat{% endblock %}
+
+
+{% block content %}
+
+<div class="page-container chat-container">
+    <h1 class="page-title">Community Chat</h1>
+    <div class="chat-box">
+        <div class="chat-header">
+            <h3>General Chat</h3>
+            <div class="online-count">
+                <i class="fas fa-users"></i> <span id="onlineUsers">124</span> online
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <!-- Messages will be loaded here -->
+            <div class="message">
+                <div class="message-user">Admin</div>
+                <div class="message-content">Welcome to the chat! Please follow the chat rules.</div>
+                <div class="message-time">10:30 AM</div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="Type your message...">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <div class="chat-users">
+        <h3>Online Users</h3>
+        <ul id="userList">
+            <li>Player1 <span class="user-status online"></span></li>
+            <li>Gamer123 <span class="user-status online"></span></li>
+            <li>SheaFan <span class="user-status away"></span></li>
+            <li>Newbie <span class="user-status online"></span></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Games{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <h1 class="page-title">Our Games</h1>
+    <div class="games-grid">
+        <div class="game-card">
+            {% comment %} <div class="game-image" style="background-image: url('{% static 'img/Shea.jpg' %}');"></div> {% endcomment %}
+            <div class="game-info">
+                <h3>Treasure Hunt</h3>
+                <p>Find hidden treasures in this exciting adventure game.</p>
+                <a href="#" class="play-btn">Play Now</a>
+            </div>
+        </div>
+        <div class="game-card">
+            {% comment %} <div class="game-image" style="background-image: url('{% static 'img/Shea.jpg' %}');"></div> {% endcomment %}
+            <div class="game-info">
+                <h3>Puzzle Master</h3>
+                <p>Challenge your brain with our puzzle collection.</p>
+                <a href="#" class="play-btn">Play Now</a>
+            </div>
+        </div>
+        <div class="game-card">
+            {% comment %} <div class="game-image" style="background-image: url('{% static 'img/Shea.jpg' %}');"></div> {% endcomment %}
+            <div class="game-info">
+                <h3>Word Connect</h3>
+                <p>Create words and compete with friends.</p>
+                <a href="#" class="play-btn">Play Now</a>
+            </div>
+        </div>
+        <!-- Add more games as needed -->
+    </div>
+</div>
+{% endblock %}

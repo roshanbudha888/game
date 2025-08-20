@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mrs. Shea | Rain Shower Effect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/logo.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script src="{% static 'js/logo.js' %}"></script>
+</head>
+
+<body>
+    <!-- Rain shower effect container -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <div class="container">
+        <div class="logo-card">
+            <div class="logo-img">
+                <img src="{% static 'img/shea.jpg' %}" alt="Mrs. Shea">
+            </div>
+            <h2>Mrs. Shea</h2>
+            <a href="{% url 'shea_game' %}" class="enter-btn">
+                Enter Here <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

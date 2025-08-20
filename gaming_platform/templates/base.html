@@ -1,0 +1,105 @@
+<!-- File: templates/base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gaming Platform{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            {% comment %} <a class="navbar-brand" href=" url 'home' "> {% endcomment %}
+                <i class="bi bi-joystick me-2"></i>GameHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        {% comment %} <a class="nav-link" href="{% url 'games:game_list' %}">Games</a> {% endcomment %}
+                    </li>
+                    <li class="nav-item">
+                        {% comment %} <a class="nav-link" href="{% url 'rules:rule_list' %}">Rules</a> {% endcomment %}
+                    </li>
+                    <li class="nav-item">
+                        {% comment %} <a class="nav-link" href="{% url 'support:support_home' %}">Support</a> {% endcomment %}
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <span class="nav-link text-light">Balance: ${{ user.balance }}</span>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <img src="{{ user.profile_picture.url }}" alt="Profile" class="rounded-circle me-1" width="30" height="30">
+                            {{ user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            {% comment %} <li><a class="dropdown-item" href="{% url 'users:profile' %}">Profile</a></li> {% endcomment %}
+                            {% comment %} <li><a class="dropdown-item" href="{% url 'payments:transaction_history' %}">Transactions</a></li> {% endcomment %}
+                            <li><hr class="dropdown-divider"></li>
+                            {% comment %} <li><a class="dropdown-item" href="{% url 'users:logout' %}">Logout</a></li> {% endcomment %}
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        {% comment %} <a class="nav-link" href="{% url 'users:login' %}">Login</a> {% endcomment %}
+                    </li>
+                    <li class="nav-item">
+                        {% comment %} <a class="nav-link" href="{% url 'users:register' %}">Register</a> {% endcomment %}
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>GameHub</h5>
+                    <p>Premium gaming experience with fair play and secure transactions.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        {% comment %} <li><a href="{% url 'games:game_list' %}" class="text-white">Games</a></li> {% endcomment %}
+                        {% comment %} <li><a href="{% url 'rules:rule_list' %}" class="text-white">Rules</a></li> {% endcomment %}
+                        {% comment %} <li><a href="{% url 'support:support_home' %}" class="text-white">Support</a></li> {% endcomment %}
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-envelope me-2"></i> support@gamehub.com</li>
+                        <li><i class="bi bi-telephone me-2"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p>&copy; 2023 GameHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

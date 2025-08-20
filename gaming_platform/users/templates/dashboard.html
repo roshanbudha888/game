@@ -1,0 +1,111 @@
+<!-- File: templates/users/dashboard.html -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-4">Welcome, {{ user.username }}!</h1>
+            <div class="d-flex align-items-center mb-4">
+                <div class="me-4">
+                    <img src="{{ user.profile_picture.url }}" alt="Profile" class="profile-picture">
+                </div>
+                <div>
+                    <h3>{{ user.username }}</h3>
+                    <p class="lead">Balance: <span class="fw-bold">${{ user.balance }}</span></p>
+                    {% comment %} <a href="{% url 'payments:deposit' %}" class="btn btn-success me-2"> {% endcomment %}
+                        <i class="bi bi-wallet2"></i> Deposit
+                    </a>
+                    {% comment %} <a href="{% url 'payments:withdraw' %}" class="btn btn-warning"> {% endcomment %}
+                        <i class="bi bi-cash-coin"></i> Withdraw
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    Quick Actions
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        {% comment %} <a href="{% url 'games:game_list' %}" class="btn btn-primary"> {% endcomment %}
+                            <i class="bi bi-joystick"></i> Play Games
+                        </a>
+                        {% comment %} <a href="{% url 'payments:transaction_history' %}" class="btn btn-outline-primary"> {% endcomment %}
+                            <i class="bi bi-receipt"></i> Transaction History
+                        </a>
+                        {% comment %} <a href="{% url 'users:profile' %}" class="btn btn-outline-primary"> {% endcomment %}
+                            <i class="bi bi-person-circle"></i> Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-joystick me-2"></i> Active Game Sessions
+                </div>
+                <div class="card-body">
+                    <div id="game-session-container">
+                        {% comment %} {% include 'games/partials/active_sessions.html' %} {% endcomment %}
+                    </div>
+                    <div class="text-center mt-3">
+                        {% comment %} <a href="{% url 'games:game_list' %}" class="btn btn-primary"> {% endcomment %}
+                            Join a Game
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-clock-history me-2"></i> Recent Transactions
+                </div>
+                <div class="card-body">
+                    {% if transactions %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transaction in transactions %}
+                                <tr>
+                                    <td>{{ transaction.timestamp|date:"M d, H:i" }}</td>
+                                    <td>{{ transaction.get_transaction_type_display }}</td>
+                                    <td class="{% if transaction.transaction_type == 'deposit' or transaction.transaction_type == 'win' %}text-success{% else %}text-danger{% endif %}">
+                                        ${{ transaction.amount }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-2">
+                        {% comment %} <a href="{% url 'payments:transaction_history' %}" class="btn btn-outline-primary"> {% endcomment %}
+                            View All Transactions
+                        </a>
+                    </div>
+                    {% else %}
+                    <p class="text-center">No recent transactions</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mrs. Shea |</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <!-- Rain shower effect container -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="{% url 'shea_game' %}">
+                    <img src="{% static 'img/shea.jpg' %}" alt="Mrs. Shea">
+                    <span>Mrs. Shea</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'shea_game' %}" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                {% comment %} <a href="{% url 'games' %}" class="nav-link"><i class="fas fa-gamepad"></i> Games</a> {% endcomment %}
+                <a href="{% url 'rules' %}" class="nav-link"><i class="fas fa-book"></i> Rules</a>
+                <a href="{% url 'payment' %}" class="nav-link"><i class="fas fa-credit-card"></i> Payment</a>
+                <a href="{% url 'support' %}" class="nav-link"><i class="fas fa-question-circle"></i> Support</a>
+                <a href="{% url 'chat' %}" class="nav-link"><i class="fas fa-comments"></i> Chat</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'logout' %}" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="{% url 'signup' %}" class="nav-link signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+                {% endif %}
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="{% url 'shea_game' %}" class="mobile-nav-link"><i class="fas fa-home"></i> Home</a>
+        {% comment %} <a href="{% url 'games' %}" class="mobile-nav-link"><i class="fas fa-gamepad"></i> Games</a> {% endcomment %}
+        <a href="{% url 'rules' %}" class="mobile-nav-link"><i class="fas fa-book"></i> Rules</a>
+        <a href="{% url 'payment' %}" class="mobile-nav-link"><i class="fas fa-credit-card"></i> Payment</a>
+        <a href="{% url 'support' %}" class="mobile-nav-link"><i class="fas fa-question-circle"></i> Support</a>
+        <a href="{% url 'chat' %}" class="mobile-nav-link"><i class="fas fa-comments"></i> Chat</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="mobile-nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="mobile-nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="{% url 'signup' %}" class="mobile-nav-link signup-btn"><i class="fas fa-user-plus"></i> Sign Up</a>
+        {% endif %}
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}
+        <!-- Default home content if no block overrides -->
+        <div class="container">
+            <div class="logo-card">
+                <div class="logo-img">
+                    <img src="{% static 'img/shea.jpg' %}" alt="Mrs. Shea">
+                </div>
+                <h2>Welcome to Mrs. Shea</h2>
+                <p class="welcome-text">Your ultimate gaming destination with exciting games, friendly community, and secure transactions.</p>
+                <div class="action-buttons">
+                    <a href="{% url 'games' %}" class="action-btn">
+                        Play Games <i class="fas fa-gamepad"></i>
+                    </a>
+                    {% if not user.is_authenticated %}
+                    <a href="{% url 'signup' %}" class="action-btn secondary-btn">
+                        Join Now <i class="fas fa-user-plus"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Mrs. Shea is a premium gaming platform offering a variety of exciting games and a vibrant community.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'shea_game' %}">Home</a></li>
+                    {% comment %} <li><a href="{% url 'games' %}">Games</a></li> {% endcomment %}
+                    <li><a href="{% url 'rules' %}">Rules</a></li>
+                    <li><a href="{% url 'payment' %}">Payment</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="{% url 'support' %}">Help Center</a></li>
+                    <li><a href="{% url 'chat' %}">Live Chat</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Mrs. Shea. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        // Initialize rain effect
+        document.addEventListener('DOMContentLoaded', function() {
+            // Rain effect configuration
+            particlesJS('rainContainer', {
+                "particles": {
+                    "number": {
+                        "value": 150,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#ffffff"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        },
+                        "polygon": {
+                            "nb_sides": 5
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.5,
+                        "random": true,
+                        "anim": {
+                            "enable": false,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 2,
+                        "random": true,
+                        "anim": {
+                            "enable": false,
+                            "speed": 40,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": false
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 5,
+                        "direction": "bottom",
+                        "random": false,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": false,
+                            "rotateX": 600,
+                            "rotateY": 1200
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": false
+                        },
+                        "onclick": {
+                            "enable": false
+                        },
+                        "resize": true
+                    }
+                },
+                "retina_detect": true
+            });
+
+            // Mobile menu toggle
+            $('.mobile-menu-btn').click(function() {
+                $('.mobile-menu').slideToggle();
+            });
+        });
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <h1 class="page-title">Payment Options</h1>
+    <div class="payment-options">
+        <div class="payment-method">
+           <i class="fa-brands fa-cash-app"></i> 
+            <h3>Cash App</h3>
+            <p>Secure payments with PayPal</p>
+            <button class="payment-btn">Select</button>
+        </div>
+        <div class="payment-method">
+            <i class="fab fa-cc-stripe"></i>
+            <h3>Credit Card</h3>
+            <p>Visa, Mastercard, American Express</p>
+            <button class="payment-btn">Select</button>
+        </div>
+        <div class="payment-method">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Mobile Payment</h3>
+            <p>Pay via your mobile carrier</p>
+            <button class="payment-btn">Select</button>
+        </div>
+    </div>
+    
+    <div class="transaction-history">
+        <h2>Transaction History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2023-06-15</td>
+                    <td>Game Credits</td>
+                    <td>$10.00</td>
+                    <td class="status-completed">Completed</td>
+                </tr>
+                <tr>
+                    <td>2023-05-28</td>
+                    <td>Premium Membership</td>
+                    <td>$5.99</td>
+                    <td class="status-completed">Completed</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

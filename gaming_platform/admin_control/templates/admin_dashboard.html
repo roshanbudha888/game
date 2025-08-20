@@ -1,0 +1,134 @@
+<!-- File: templates/admin_control/admin_dashboard.html -->
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Admin Dashboard</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                </div>
+                <div class="stat-value">{{ total_users }}</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-cash-coin fs-1 text-success"></i>
+                </div>
+                <div class="stat-value">{{ total_transactions }}</div>
+                <div class="stat-label">Transactions</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-joystick fs-1 text-warning"></i>
+                </div>
+                <div class="stat-value">{{ total_games }}</div>
+                <div class="stat-label">Games</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-chat-dots fs-1 text-info"></i>
+                </div>
+                <div class="stat-value">{{ active_support_rooms }}</div>
+                <div class="stat-label">Active Support</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="dashboard-widget">
+                <h3>Recent Transactions</h3>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in recent_transactions %}
+                            <tr>
+                                <td>{{ transaction.user.username }}</td>
+                                <td>{{ transaction.get_transaction_type_display }}</td>
+                                <td>${{ transaction.amount }}</td>
+                                <td>{{ transaction.timestamp|date:"M d, H:i" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="dashboard-widget">
+                <h3>Recent Game Sessions</h3>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Game</th>
+                                <th>Players</th>
+                                <th>Start Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for session in recent_sessions %}
+                            <tr>
+                                <td>{{ session.game.title }}</td>
+                                <td>{{ session.players.count }}</td>
+                                <td>{{ session.start_time|date:"M d, H:i" }}</td>
+                                <td>
+                                    <span class="badge bg-{% if session.status == 'active' %}success{% elif session.status == 'completed' %}info{% else %}warning{% endif %}">
+                                        {{ session.get_status_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="dashboard-widget">
+                <h3>Quick Links</h3>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'custom_admin:financial-summary' %}" class="btn btn-outline-primary">
+                        Financial Summary
+                    </a>
+                    <a href="{% url 'custom_admin:game-analytics' %}" class="btn btn-outline-primary">
+                        Game Analytics
+                    </a>
+                    <a href="{% url 'custom_admin:auth_user_changelist' %}" class="btn btn-outline-primary">
+                        Manage Users
+                    </a>
+                    <a href="{% url 'custom_admin:payments_transaction_changelist' %}" class="btn btn-outline-primary">
+                        View Transactions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

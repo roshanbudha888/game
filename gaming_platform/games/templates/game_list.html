@@ -1,0 +1,33 @@
+<!-- File: templates/games/game_list.html -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Games{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Available Games</h1>
+    
+    <div class="row">
+        {% for game in games %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ game.thumbnail.url }}" class="card-img-top game-thumbnail" alt="{{ game.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ game.title }}</h5>
+                    <p class="card-text">{{ game.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">
+                            <i class="bi bi-people-fill"></i> {{ game.min_players }}-{{ game.max_players }}
+                        </span>
+                        <a href="{% url 'games:game_detail' game.id %}" class="btn btn-primary">
+                            Play Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
